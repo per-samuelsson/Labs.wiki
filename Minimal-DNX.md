@@ -50,7 +50,15 @@ The .NET framework CLR, 4.5|6. As with packages, I want the latest one there is,
 
 `dnvm upgrade -U -arch x64`
 
-List frameworks, and the active one: 'dnvm list'. This shows what I've got, and the active one.
+List frameworks, and the active one.
+
+```
+dnvm list
+
+Active Version           Runtime Architecture Location                   Alias 
+------ -------           ------- ------------ --------                   ----- 
+  *    1.0.0-beta7-12321 clr     x64          C:\Users\Per\.dnx\runtimes default
+```
 
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
