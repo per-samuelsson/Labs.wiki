@@ -7,9 +7,9 @@ Getting the simplest possible DNX console application up and running, with minim
 * Win 7
 
 ### Setup
-First, bring down DNVM. Here's the approach I'll use to [get it](http://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-the-net-version-manager-dnvm). The `dnvm` command-line tool is used to download and install different versions of the DNX runtime.
+First, bring down DNVM. The `dnvm` command-line tool is used to download and install different versions of the DNX runtime. [Here's](http://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-the-net-version-manager-dnvm) the approach I'll use to get it. 
 
-I also want to be able to grab the very latest bits of packages available, and hence I'll [configure NuGet to be up for that task](https://github.com/aspnet/Home/wiki/Configuring-the-feed-used-by-dnu-to-restore-packages).
+I also want to be able to grab the very latest bits of packages available. Hence I'll [configure NuGet to be up for that task](https://github.com/aspnet/Home/wiki/Configuring-the-feed-used-by-dnu-to-restore-packages).
 
 Then the source code of the minimal application.
 
