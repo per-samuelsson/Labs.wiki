@@ -20,7 +20,7 @@ Here the approach I'll use to [get the DNVM](http://docs.asp.net/en/latest/getti
 #### Configure NuGet unstable feeds (optional)
 I also want to be able to grab the very latest bits of packages available, and hence I'll [configure NuGet to be up for that task](https://github.com/aspnet/Home/wiki/Configuring-the-feed-used-by-dnu-to-restore-packages).
 
-#### Creating the basic, empty project
+#### Creating the minimum files
 The source code from above
 
 **Program.cs**
