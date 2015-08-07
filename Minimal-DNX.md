@@ -60,6 +60,13 @@ Active Version           Runtime Architecture Location                   Alias
   *    1.0.0-beta7-12321 clr     x64          C:\Users\Per\.dnx\runtimes default
 ```
 
+Lets go:
+
+```
+dnx . run
+Hello minified
+```
+
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
 
