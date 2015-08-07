@@ -14,5 +14,11 @@ public class Program {
 * Fresh box, no DNX (and no DNVM), no VS 2015.
 * Win 7
 
-### Approach
+### Shared approach
 Here the approach I'll use to [get the DNVM](http://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-the-net-version-manager-dnvm).
+
+### Using .NET Framework
+The .NET framework CLR, 4.5|6.
+
+### Using .NET Core
+.NET Core 5.0 (dnxcore50) and coreclr.
