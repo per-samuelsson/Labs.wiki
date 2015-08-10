@@ -165,6 +165,38 @@ For **(a)**, I wont bother right now.
 For **(b)**, my first thought was that its possibly neccessary to confgirugre the compiler somehow, and I started studying the format of the `project.json` looking [here](https://github.com/aspnet/Home/wiki/Project.json-file) and [here](http://json.schemastore.org/project). I especially studied the `compilationOptions` (obv), but to no prevail. Then it stroke me that in DNX, building executables might actually make no sense, since we are now in a different kind of environment, i.e. hosted. Why do I need an `.exe` when DNX will bootstrap my code (including an entrypoint) if I just export one? I still haven't got this confirmed, but I will assume that for now, and with that, I will consider the current minimal dnx setup for the standard .NET CLR a wrap.
 
 ### Using .NET Core
-.NET Core 5.0 (dnxcore50) and coreclr.
+.NET Core 5.0 (dnxcore50) and coreclr. A different beast, but we start of as in the previous section.
 
-`dnvm upgrade -U -arch x64 -runtime coreclr`
+First, do
+
+`dnvm upgrade -runtime coreclr -arch x64 -U`
+
+and then see where we are at:
+
+```
+dnvm list
+
+Active Version           Runtime Architecture Location                   Alias 
+------ -------           ------- ------------ --------                   ----- 
+       1.0.0-beta7-12321 clr     x64          C:\Users\Per\.dnx\runtimes       
+  *    1.0.0-beta7-12330 coreclr x64          C:\Users\Per\.dnx\runtimes default
+```
+
+We have successfully brought down the Core CLR, its the active one for the process and the "default" alias have been moved to reference this latest runtime we've now "upgraded" to.
+
+So let's just run our project then!
+
+```
+dnx . run
+
+System.InvalidOperationException: Unable to load application or execute command '.'.
+   at Microsoft.Dnx.ApplicationHost.Program.ThrowEntryPointNotfoundException(DefaultHost host, String applicationName, Exception innerException)
+   at Microsoft.Dnx.ApplicationHost.Program.ExecuteMain(DefaultHost host, String applicationName, String[] args)
+   at Microsoft.Dnx.ApplicationHost.Program.Main(String[] args)
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at Microsoft.Dnx.Runtime.Common.EntryPointExecutor.Execute(Assembly assembly, String[] args, IServiceProvider serviceProvider)
+   at Microsoft.Dnx.Host.Bootstrapper.RunAsync(List`1 args, IRuntimeEnvironment env, FrameworkName targetFramework)
+   at Microsoft.Dnx.Host.RuntimeBootstrapper.ExecuteAsync(String[] args, FrameworkName targetFramework)
+   at Microsoft.Dnx.Host.RuntimeBootstrapper.Execute(String[] args, FrameworkName targetFramework)
+```
