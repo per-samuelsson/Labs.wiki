@@ -2,11 +2,11 @@
 
 Getting the simplest possible DNX console application up and running, with minimal config, on different frameworks.
 
-### Environment
+### Setup
+The environment:
 * Fresh box, no DNX (and no DNVM), no VS 2015.
 * Win 7
 
-### Setup
 First, bring down DNVM. The `dnvm` command-line tool is used to download and install different versions of the DNX runtime. [Here's](http://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-the-net-version-manager-dnvm) the approach I'll use to get it. 
 
 I also want to be able to grab the very latest bits of packages available. Hence I'll [configure NuGet to be up for that task](https://github.com/aspnet/Home/wiki/Configuring-the-feed-used-by-dnu-to-restore-packages).
@@ -32,17 +32,19 @@ And an empty `project.json`. Just two braces, making it JSON-compatible.
 Making us end up at:
 
 ```
-\Users\Per\proj\dnxmin
+\Users\Per\proj\[config]
   Program.cs
   project.json
 ```
 
 ### Using .NET Framework
-The .NET framework CLR, 4.5|6. As with packages, I want the latest one there is, without building it myself. The -U switch to dnvm will do it.
+Our standard .NET framework CLR.
 
-`dnvm upgrade -U -arch x64`
+`dnvm upgrade -runtime clr -arch x64 -U`
 
-List frameworks, and the active one.
+This bring down the latest CLR runtime, and as with packages, I want the latest build there is. The -U switch to dnvm will do it.
+
+See what we got.
 
 ```
 dnvm list
@@ -52,11 +54,19 @@ Active Version           Runtime Architecture Location                   Alias
   *    1.0.0-beta7-12321 clr     x64          C:\Users\Per\.dnx\runtimes default
 ```
 
-Lets go:
+Lets run it:
 
 ```
 dnx . run
 Hello minified
+```
+
+Works straight out the box!
+
+So build it:
+
+```
+dnu build
 ```
 
 ### Using .NET Core
