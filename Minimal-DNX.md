@@ -69,6 +69,33 @@ So build it:
 dnu build
 ```
 
+Says it succeeded, but there is indeed an error shown in the output:
+
+```
+Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
+
+Building net for DNX,Version=v4.5.1
+  Using Project dependency net 1.0.0
+    Source: C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.json
+
+  Using Assembly dependency fx/mscorlib 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\mscorlib.dll
+
+  Using Assembly dependency fx/System 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\System.dll
+
+  Using Assembly dependency fx/System.Core 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\System.Core.dll
+
+  Using Assembly dependency fx/Microsoft.CSharp 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\Microsoft.CSharp.dll
+
+\mindnx\net\project.lock.json(1,0): error: The expected lock file doesn't exist. Please run "dnu restore" to generate a new lock file.
+
+Total build time elapsed: 00:00:03.2204942
+Total projects built: 1
+```
+
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
 
