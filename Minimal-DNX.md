@@ -42,7 +42,7 @@ Our standard .NET framework CLR.
 
 `dnvm upgrade -runtime clr -arch x64 -U`
 
-This bring down the latest CLR runtime, and as with packages, I want the latest build there is. The -U switch to dnvm will do it.
+This bring down the latest CLR runtime, and as with packages, I want the latest build there is. The -U switch will do it.
 
 See what we got.
 
@@ -69,7 +69,7 @@ So build it:
 dnu build
 ```
 
-Says it succeeded, but there is indeed an error shown in the output:
+Says it built, and there are artifacts on my drive, but there is indeed an error shown in the output:
 
 ```
 Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
@@ -90,13 +90,13 @@ Building net for DNX,Version=v4.5.1
   Using Assembly dependency fx/Microsoft.CSharp 4.0.0.0
     Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\Microsoft.CSharp.dll
 
-\mindnx\net\project.lock.json(1,0): error: The expected lock file doesn't exist. Please run "dnu restore" to generate a new lock file.
+C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.lock.json(1,0): error: The expected lock file doesn't exist. Please run "dnu restore" to generate a new lock file.
 
 Total build time elapsed: 00:00:03.2204942
 Total projects built: 1
 ```
 
-OK, lets do that restore.
+OK, then lets do that restore.
 
 ```
 Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
@@ -123,7 +123,6 @@ dnu build
 
 Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
 
-
 Building net for DNX,Version=v4.5.1
   Using Project dependency net 1.0.0
     Source: C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.json
@@ -149,8 +148,17 @@ Total build time elapsed: 00:00:03.2587592
 Total projects built: 1
 ```
 
-Success building. So lets verify our artifact(s).
+Success building! So lets verify our artifact(s).
 
+```
+dir bin\debug\dnx451
+
+net.dll
+net.pdb
+net.xml
+```
+
+Two notable things here: **(a)** without any framework configuration at all in the configuration, `dnu` will choose to build for 4.5.1 (at the time of writing obv). Thats fine I guess, although there is a version 4.6 available. And **(b)**, without any configuration - and even though it *runs* as an application - `dnu` will build us a class library, not an executable.
 
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
