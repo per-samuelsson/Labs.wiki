@@ -200,3 +200,38 @@ System.InvalidOperationException: Unable to load application or execute command 
    at Microsoft.Dnx.Host.RuntimeBootstrapper.ExecuteAsync(String[] args, FrameworkName targetFramework)
    at Microsoft.Dnx.Host.RuntimeBootstrapper.Execute(String[] args, FrameworkName targetFramework)
 ```
+
+Not world war 3. But neither a full moon party. Let's see if we can TRACE any clues.
+
+```
+set DNX_TRACE=1
+dnx . run
+
+The servicing index file at: C:\Program Files (x86)\Microsoft DNX\Servicing\index.txt does not exist or could not be opened.
+Loaded module: dnx.win32.coreclr.dll
+Found export: CallApplicationMain
+Information: [DomainManager] Using CoreCLR
+Information: [LoaderContainer]: Load name=Microsoft.Dnx.ApplicationHost, Culture=neutral, PublicKeyToken=null
+Information: [PathBasedAssemblyLoader]: Loaded name=Microsoft.Dnx.ApplicationHost, Culture=neutral, PublicKeyToken=null in 1ms
+Information: [Bootstrapper] Runtime Framework: DNXCore,Version=v5.0
+Information: [LoaderContainer]: Load name=Microsoft.Dnx.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Information: [PathBasedAssemblyLoader]: Loaded name=Microsoft.Dnx.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null in 0ms
+Information: [LoaderContainer]: Load name=Microsoft.Dnx.Compilation.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Information: [PathBasedAssemblyLoader]: Loaded name=Microsoft.Dnx.Compilation.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null in 0ms
+Information: [LoaderContainer]: Load name=Microsoft.Dnx.Compilation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+Information: [PathBasedAssemblyLoader]: Loaded name=Microsoft.Dnx.Compilation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null in 0ms
+Information: [DefaultHost]: Project path: C:\Users\Per\Git\per-samuelsson\Labs\mindnx\coreclr
+Information: [DefaultHost]: Project root: C:\Users\Per\Git\per-samuelsson\Labs\mindnx\coreclr
+Information: [DefaultHost]: Project configuration: Debug
+Information: [DefaultHost]: Packages path: C:\Users\Per\.dnx\packages
+Information: [Breadcrumbs] Breadcrumbs for servicing will not be written because the breadcrumbs folder (C:\ProgramData\Microsoft DNX\BreadcrumbStore) does not exist.
+Information: [DependencyWalker]: Walking dependency graph for 'coreclr DNXCore,Version=v5.0'.
+Information: [WalkContext]: Graph walk stage 1 took in 0ms
+Information: [DependencyWalker]: Graph walk took 0ms.
+Information: [WalkContext]: Populate took 9ms
+Information: [DependencyWalker]: Resolved dependencies for coreclr in 10ms
+Information: [LoaderContainer]: Load name=., Culture=neutral, PublicKeyToken=null
+
+System.InvalidOperationException: Unable to load application or execute command '.'.
+  [...]
+```
