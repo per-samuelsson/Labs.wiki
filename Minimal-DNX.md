@@ -160,6 +160,10 @@ net.xml
 
 Two notable things here: **(a)** without any framework configuration at all in the configuration, `dnu` will choose to build for 4.5.1 (at the time of writing obv). Thats fine I guess, although there is a version 4.6 available. And **(b)**, without any configuration - and even though it *runs* as an application - `dnu` will build us a class library, not an executable.
 
+For **(a)**, I wont bother right now. 
+
+For **(b)**, my first thought was that its possibly neccessary to confgirugre the compiler somehow, and I started studying the format of the `project.json` looking [here](https://github.com/aspnet/Home/wiki/Project.json-file) and [here](http://json.schemastore.org/project). I especially studied the `compilationOptions` (obv), but to no prevail. Then it stroke me that in DNX, building executables might actually make no sense, since we are now in a different kind of environment, i.e. hosted. Why do I need an `.exe` when DNX will bootstrap my code (including an entrypoint) if I just export one? I still haven't got this confirmed, but I will assume that for now, and with that, I will consider the current minimal dnx setup for the standard .NET CLR a wrap.
+
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
 
