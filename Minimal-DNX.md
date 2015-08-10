@@ -96,6 +96,62 @@ Total build time elapsed: 00:00:03.2204942
 Total projects built: 1
 ```
 
+OK, lets do that restore.
+
+```
+Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
+
+Restoring packages for C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.json
+  CACHE https://www.myget.org/F/aspnetvnext/api/v2/
+  CACHE https://www.nuget.org/api/v2/
+Writing lock file C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.lock.json
+Restore complete, 389ms elapsed
+
+NuGet Config files used:
+    C:\Users\Per\AppData\Roaming\NuGet\NuGet.Config
+
+Feeds used:
+    https://www.myget.org/F/aspnetvnext/api/v2/
+    https://www.nuget.org/api/v2/
+```
+
+And then start over cleaning up and build again:
+
+```
+rmdir /s/q bin
+dnu build
+
+Microsoft .NET Development Utility CLR-x64-1.0.0-beta7-12321
+
+
+Building net for DNX,Version=v4.5.1
+  Using Project dependency net 1.0.0
+    Source: C:\Users\Per\Git\per-samuelsson\Labs\mindnx\net\project.json
+
+  Using Assembly dependency fx/mscorlib 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\mscorlib.dll
+
+  Using Assembly dependency fx/System 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\System.dll
+
+  Using Assembly dependency fx/System.Core 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\System.Core.dll
+
+  Using Assembly dependency fx/Microsoft.CSharp 4.0.0.0
+    Source: C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.1\Microsoft.CSharp.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time elapsed 00:00:03.2048466
+Total build time elapsed: 00:00:03.2587592
+Total projects built: 1
+```
+
+Success building. So lets verify our artifact(s).
+
+
 ### Using .NET Core
 .NET Core 5.0 (dnxcore50) and coreclr.
 
