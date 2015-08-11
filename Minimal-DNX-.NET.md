@@ -22,7 +22,7 @@ Lets run it:
 
 ```
 dnx . run
-Hello minified
+Hello minified!
 ```
 
 Works straight out the box!
