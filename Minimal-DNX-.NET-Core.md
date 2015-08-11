@@ -128,7 +128,7 @@ After some reading on the world wide web, I found quite a few things. First, `dn
 Anyway, to the rescue: `move coreclr core_clr`. Lets recap the spot we're in:
 
 ```
-user\per\mindnx\core_clr
+\per-samuelsson\Labs\mindnx\core_clr
   Program.cs
   project.json
 ```
