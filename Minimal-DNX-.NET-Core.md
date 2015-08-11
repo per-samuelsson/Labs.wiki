@@ -125,4 +125,14 @@ Aiiihgt. Still not knowing for sure, but I might have been right in my guess. I 
 
 After some reading on the world wide web, I found quite a few things. First, `dnx run` rather than `dnx . run` seems to be the new deal. So I´ll adapt to that. And then - about the Bad IL format error - I finally arrived [at this](https://github.com/aspnet/dnx/issues/2355). And its no joke either. Just by chance, I happend to pick that name for my folder, and that blew it all up. How unlucky can one be?
 
-Anyway, to the rescue: `move coreclr core_clr`.
+Anyway, to the rescue: `move coreclr core_clr`. Lets recap the spot we're in:
+
+```
+user\per\mindnx\core_clr
+  Program.cs
+  project.json
+```
+
+The content of the files are still at the [initial setup](https://github.com/per-samuelsson/Labs/wiki/Minimal-DNX); the source code just print a string to the console, and the project file is empty.
+
+With the naming issue out of the way, time to run again.
