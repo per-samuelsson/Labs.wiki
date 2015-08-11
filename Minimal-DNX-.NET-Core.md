@@ -194,7 +194,7 @@ At this point, we'll need to expand the **project.config**. Let's still try keep
 }
 ```
 
-What does it mean? That **(a)**, we are telling DNX that we want our application to build for .NET Core 5.0 (thats the `dnxcore50` identifier), and **(b)**, that we want to use a package from that framework called "System.Console". The 4.0-thingy is a [semver compatible](semver.org) version string, hinting to DNX what version of the packade we would expect. Versioning and dependency resolving is out of the scope of this text.
+What does it mean? That **(a)**, we are telling DNX that we want our application to build for .NET Core 5.0 (thats the `dnxcore50` identifier), and **(b)**, that we want to use a package from that framework called "System.Console". The 4.0-thingy is a [semver compatible](http://semver.org) version string, hinting to DNX what version of the packade we would expect. Versioning and dependency resolving is out of the scope of this text.
 
 OK, run!
 
@@ -223,3 +223,12 @@ Current runtime target framework: 'DNXCore,Version=v5.0 (dnxcore50)'
    at Microsoft.Dnx.Host.RuntimeBootstrapper.Execute(String[] args, FrameworkName targetFramework)
 ```
 
+OK, restore!
+
+```
+dnu restore
+dnx run
+Hello minified!
+```
+
+OK, celebrate!
