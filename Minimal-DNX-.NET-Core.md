@@ -1,5 +1,8 @@
-### Using .NET Core
-.NET Core 5.0 (dnxcore50) and coreclr. A different beast, but we start of as in the previous section.
+
+### Minimal DNX .NET Core application
+Exploring the minimal .NET Core DNX application, as part of [Minimal DNX](Minimal-DNX).
+
+The new Core .NET. Cool. A different beast for sure, but lets start of as in the previous section.
 
 First, do
 
@@ -16,7 +19,7 @@ Active Version           Runtime Architecture Location                   Alias
   *    1.0.0-beta7-12330 coreclr x64          C:\Users\Per\.dnx\runtimes default
 ```
 
-We have successfully brought down the Core CLR. Its also the active one for the process and the "default" alias have been moved to reference this latest runtime we've now "upgraded" to.
+Now whats this? We have successfully brought down the Core CLR. Its also the active one for the process and the "default" alias have been moved to reference this latest runtime we've now "upgraded" to.
 
 So let's just run our project then!
 
