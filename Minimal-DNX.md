@@ -37,6 +37,11 @@ Making us end up at:
   project.json
 ```
 
+Time to get into the real deal!
+
+* [Minimal DNX .NET](https://github.com/per-samuelsson/Labs/wiki/Minimal-DNX-.NET)
+* [Minimal DNX .NET Core](https://github.com/per-samuelsson/Labs/wiki/Minimal-DNX-.NET-Core)
+
 ### Using .NET Framework
 Our standard .NET framework CLR.
 
