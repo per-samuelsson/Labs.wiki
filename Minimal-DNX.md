@@ -32,7 +32,7 @@ And an empty `project.json`. Just two braces, making it JSON-compatible.
 Making us end up at:
 
 ```
-\users\per\mindnx\[config]
+\per-samuelsson\Labs\mindnx\[config]
   Program.cs
   project.json
 ```
